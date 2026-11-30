@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Volatility Report — 2026-08-05 (Wed)</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#f4f2ec}
+.asm{max-width:1220px;margin:0 auto;padding:20px 20px 0;font-family:'IBM Plex Sans',sans-serif;color:#3f4854;font-size:13px}
+.asm-hdr{display:flex;align-items:baseline;gap:14px;border-bottom:2px solid #1c222c;padding-bottom:8px;margin-bottom:12px}
+.asm-title{font-family:'IBM Plex Mono',monospace;font-weight:600;letter-spacing:.08em;color:#1c222c;font-size:15px}
+.asm-date{font-family:'IBM Plex Mono',monospace;color:#1c222c;font-size:15px}
+.asm-status{margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:11px;padding:3px 8px;border-radius:3px}
+.asm-ok{border:1px solid #1a7f4b;background:#e2f0e7;color:#12603a}
+.asm-bad{border:1px solid #b32438;background:#f6e1e4;color:#8a1626}
+.asm-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:6px}
+.asm-card{display:block;text-decoration:none;color:inherit;background:#fbfaf6;border:1px solid #d5cfc2;border-radius:4px;padding:10px 12px}
+.asm-card:hover{border-color:#5a6472}
+.asm-card-l{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#6b7482}
+.asm-card-t{font-weight:600;color:#1c222c;margin:3px 0 7px}
+.asm-badge{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:11px;padding:2px 7px;border-radius:3px}
+.asm-note{font-family:'IBM Plex Mono',monospace;font-size:11px;color:#8a1626;margin-top:6px}
+.asm-chg{background:#fbfaf6;border:1px solid #d5cfc2;border-radius:4px;padding:9px 12px;margin-top:10px}
+.asm-chg-h{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#6b7482;margin-bottom:5px}
+.asm-chg-r{line-height:1.55;color:#1c222c}
+.asm-chg-r b{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:11.5px;margin-right:6px}
+.asm-chg-r span{color:#6b7482;font-family:'IBM Plex Mono',monospace;font-size:11px}
+.asm-missing{background:#fbfaf6;border:1px dashed #b32438;color:#8a1626;padding:18px;margin:20px auto;max-width:1180px;font-family:'IBM Plex Mono',monospace}
+.asm-sec{scroll-margin-top:10px}
+.asm-sec + .asm-sec{border-top:1px solid #b3ab99}
+.asm-foot{max-width:1180px;margin:0 auto;padding:10px 20px 24px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:#6b7482}
+@media(max-width:900px){.asm-cards{grid-template-columns:1fr}}
+@media print{.asm-sec{break-before:page}.asm-sec:first-of-type{break-before:auto}}
+
+.rpt-fut *{margin:0;padding:0;box-sizing:border-box}
+.rpt-fut{--bg:#f4f2ec;--bg2:#fbfaf6;--border:#d5cfc2;--border2:#b3ab99;
+--text:#3f4854;--dim:#6b7482;--bright:#1c222c;--label:#5a6472;
+--track:#dcd6c8;--track-edge:#cec7b6;--flat:#79818f;
+--lit:#1a7f4b;--lit-text:#0f1319;--row-dim:#7a8290;
+--today:#1c222c;--prior:#8a91a0;--anchor:#5a6472;--gate:#b32438;
+--target:#9a6510;--zone:#f0e4cc}
+.rpt-fut{background:var(--bg);color:var(--text);font-family:'IBM Plex Sans',sans-serif;font-size:13px;padding:20px}
+.rpt-fut .wrap{max-width:1180px;margin:0 auto}
+.rpt-fut .hdr{display:flex;align-items:center;gap:14px;padding-bottom:14px;
+border-bottom:1px solid var(--border);margin-bottom:16px;flex-wrap:wrap}
+.rpt-fut .hdr-title{font-family:'IBM Plex Mono',monospace;font-size:16px;font-weight:600;color:var(--bright);letter-spacing:.05em}
+.rpt-fut .hdr-sub{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--label);letter-spacing:.08em}
+.rpt-fut .hdr-date{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--dim);margin-left:auto}
+.rpt-fut .hdr-badge{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:600;padding:5px 12px;
+border-radius:2px;letter-spacing:.1em}
+.rpt-fut .howto{background:var(--bg2);border:1px solid var(--border);border-radius:4px;padding:16px 20px;margin-bottom:16px}
+.rpt-fut .howto-s{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.13em;text-transform:uppercase;
+color:var(--label);font-weight:500;cursor:pointer;list-style:none}
+.rpt-fut .howto-s::-webkit-details-marker{display:none}
+.rpt-fut .howto-s::before{content:'\25B8  ';color:var(--dim)}
+.rpt-fut .howto[open] .howto-s::before{content:'\25BE  '}
+.rpt-fut .howto-b{margin-top:12px}
+.rpt-fut .howto-b p{font-size:12.5px;line-height:1.75;color:var(--text);margin-bottom:9px;max-width:98ch}
+.rpt-fut .howto-b p:last-child{margin-bottom:0}
+.rpt-fut .strip{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--border);
+border:1px solid var(--border);border-radius:3px;margin-bottom:20px;overflow:hidden}
+.rpt-fut .strip4{grid-template-columns:repeat(4,1fr)}
+.rpt-fut .sc{background:var(--bg2);padding:11px 14px}
+.rpt-fut .sc-l{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--label);letter-spacing:.1em;
+text-transform:uppercase;margin-bottom:5px}
+.rpt-fut .sc-mod{color:var(--dim);letter-spacing:.06em}
+.rpt-fut .sc-v{font-family:'IBM Plex Mono',monospace;font-size:17px;font-weight:500;color:var(--bright)}
+.rpt-fut .sc-vt{font-size:15px;font-weight:500;color:var(--bright)}
+.rpt-fut .sc-alt{color:var(--dim);font-weight:400}
+.rpt-fut .sc-s{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--dim);margin-top:4px;line-height:1.45}
+.rpt-fut .rowdiv{border-top:1px solid var(--border2);margin:20px 0}
+.rpt-fut .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rpt-fut .panel{background:var(--bg2);border:1px solid var(--border);border-radius:4px;padding:18px;
+display:flex;flex-direction:column;margin-bottom:14px}
+.rpt-fut .pq{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.11em;color:var(--label);text-transform:uppercase}
+.rpt-fut .pt{font-size:15px;font-weight:500;color:var(--bright);margin-top:4px}
+.rpt-fut .blab{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.09em;text-transform:uppercase;
+color:var(--label);margin:15px 0 9px}
+.rpt-fut .mr{display:grid;grid-template-columns:104px 58px 56px 1fr 96px;align-items:center;gap:9px;margin-bottom:7px}
+.rpt-fut .mr-l{font-size:12px;color:var(--row-dim)}
+.rpt-fut .mr-v{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--bright);text-align:right}
+.rpt-fut .mr-d{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--dim);text-align:right}
+.rpt-fut .mr-t{display:block;height:9px;background:var(--track);border-radius:2px;position:relative;
+box-shadow:inset 0 0 0 1px var(--track-edge)}
+.rpt-fut .mr-m{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--bright);border-radius:1px}
+.rpt-fut .mr-g{position:absolute;top:-1px;bottom:-1px;width:2px;background:var(--dim);opacity:.5;border-radius:1px}
+.rpt-fut .mr-h{position:absolute;top:-3px;bottom:-3px;width:9px;margin-left:-4px;border:1px solid var(--dim);
+border-radius:50%;background:transparent}
+.rpt-fut .mr-z{position:absolute;top:0;bottom:0;background:var(--zone);border-radius:0 2px 2px 0}
+.rpt-fut .mr-p{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--dim);text-align:right}
+.rpt-fut .mr-hd{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.08em;text-transform:uppercase;
+color:var(--label);text-align:right}
+.rpt-fut .axl{display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:9px;
+color:var(--label);letter-spacing:.06em;margin-top:3px}
+.rpt-fut .exe{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:12px;margin-top:4px}
+.rpt-fut .exe-k{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.09em;text-transform:uppercase;color:var(--label);padding-top:2px}
+.rpt-fut .exe-v{color:var(--text);line-height:1.6}
+.rpt-fut .mono{font-family:'IBM Plex Mono',monospace}
+.rpt-fut .on{color:var(--lit-text);font-weight:600}
+.rpt-fut .tbl{width:100%;border-collapse:collapse;font-family:'IBM Plex Mono',monospace;font-size:12px;margin-top:4px}
+.rpt-fut .tbl th{font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--label);font-weight:500;
+text-align:right;padding:0 0 7px 14px;border-bottom:1px solid var(--border)}
+.rpt-fut .tbl th:first-child{text-align:left;padding-left:0}
+.rpt-fut .tbl td{text-align:right;padding:6px 0 6px 14px;color:var(--text)}
+.rpt-fut .tbl td:first-child{text-align:left;padding-left:0;font-family:'IBM Plex Sans',sans-serif;color:var(--dim)}
+.rpt-fut .tbl tr.anchor td{color:var(--bright);font-weight:600}
+.rpt-fut .tbl tr.anchor td:first-child{color:var(--bright)}
+.rpt-fut .tbl td.sep{border-left:1px solid var(--border);padding-left:14px}
+.rpt-fut .tgs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.rpt-fut .tg{display:inline-flex;align-items:baseline;gap:9px;background:transparent;cursor:pointer;
+border:1px solid var(--border2);border-radius:3px;padding:6px 11px;
+font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--dim);letter-spacing:.04em}
+.rpt-fut .tg:hover{border-color:var(--bright)}
+.rpt-fut .tg .sw{width:16px;height:2px;display:inline-block;align-self:center}
+.rpt-fut .tg .v{display:none;color:var(--bright);font-weight:600}
+.rpt-fut .tg.on{color:var(--bright);background:var(--bg)}
+.rpt-fut .tg.on .v{display:inline}
+.rpt-fut .tg-anchor{border-style:solid;color:var(--bright);cursor:default}
+.rpt-fut .say{font-size:12.5px;line-height:1.7;color:var(--text);margin-top:15px}
+.rpt-fut .dd{border-top:1px solid var(--border);margin-top:auto;padding-top:11px}
+.rpt-fut .panel > .say + .dd{margin-top:15px}
+.rpt-fut summary{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+color:var(--label);cursor:pointer;list-style:none}
+.rpt-fut summary::-webkit-details-marker{display:none}
+.rpt-fut summary::before{content:'\25B8  ';color:var(--dim)}
+.rpt-fut details[open] summary::before{content:'\25BE  '}
+.rpt-fut .ddb{font-size:11.5px;line-height:1.75;color:var(--dim);margin-top:9px;max-width:80ch}
+.rpt-fut .foot{border-top:1px solid var(--border);margin-top:20px;padding-top:13px;
+font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--dim);line-height:1.7}
+@media(max-width:900px){.rpt-fut .row2{grid-template-columns:1fr}
+.rpt-fut .strip{grid-template-columns:repeat(2,1fr)}}
+</style></head>
+<body>
+<div class="asm">
+  <div class="asm-hdr"><span class="asm-title">DAILY VOLATILITY REPORT</span>
+  <span class="asm-date">2026-08-05 (Wed)</span><span class="asm-status asm-bad">PARTIAL · 1 OF 3 · CHECK NOTES</span></div>
+  <div class="asm-cards"><div class="asm-card"><div class="asm-card-l">Part 1 · VIX</div><div class="asm-card-t">not available</div><span class="asm-badge asm-bad">MISSING</span></div><a class="asm-card" href="#fut"><div class="asm-card-l">Part 2 · Futures · internal</div><div class="asm-card-t">VIX FUTURES TERM STRUCTURE</div><span class="asm-badge" style="border:1px solid #1a7f4b;background:#e2f0e7;color:#12603a">MAINTAIN</span></a><div class="asm-card"><div class="asm-card-l">Part 3 · SPX / VIX</div><div class="asm-card-t">not available</div><span class="asm-badge asm-bad">MISSING</span></div></div>
+  <div class="asm-chg"><div class="asm-chg-h">What changed</div><div class="asm-chg-r"><b>Part 1 · VIX</b>no page for this date.</div><div class="asm-chg-r"><b>Part 2 · Futures · internal</b>no earlier page to compare with.</div><div class="asm-chg-r"><b>Part 3 · SPX / VIX</b>no page for this date.</div></div>
+  <div class="asm-note">⚠ Part 1 · VIX: missing (vix_daily_read_0805.html)</div><div class="asm-note">⚠ Part 3 · SPX / VIX: missing (part3_read_2026_08_05.html)</div>
+</div>
+<div class="asm-missing" id="vix">Part 1 · VIX — vix_daily_read_0805.html was not found for 2026-08-05.</div><section class="asm-sec rpt-fut" id="fut"><div class="wrap"><div class="hdr"><span class="hdr-title">VIX FUTURES TERM STRUCTURE</span><span class="hdr-sub">PART 2 OF 4 &middot; INTERNAL</span><span class="hdr-date">2026-08-05 (Wed)</span><span class="hdr-badge" style="border:1px solid #1a7f4b;background:#e2f0e7;color:#12603a">MAINTAIN</span></div><details class="howto"><summary class="howto-s">How to read this report</summary><div class="howto-b"><p>Three drivers, read in order. Carry is what holding the ladder costs. Ladder is whether the scheduled far-rung add goes on. Tail is whether the curve is turning and the far rung should be on before options get dear.</p><p>Percentiles read regime, all, modern. Regime is the primary window: a calm day can sit cheap against the modern era and rich for its own regime, and the thinning decision keys off the latter.</p><p>Section 2 owns no sell signal and no regime call. The regime label comes from Section 1, VVIX from Section 4. What this page emits is conserve eligibility, not a decision.</p></div></details><div class="strip"><div class="sc"><div class="sc-l">VIX close</div><div class="sc-v">15.83</div><div class="sc-s">-0.67 1d &middot; -4.83 5d</div></div><div class="sc"><div class="sc-l">Regime <span class="sc-mod">(&sect;1)</span></div><div class="sc-vt">Normal</div><div class="sc-s">90% fit &middot; n 1809 / 657</div></div><div class="sc"><div class="sc-l">Steepness</div><div class="sc-v">60th</div><div class="sc-s">typical &middot; steepening</div></div><div class="sc"><div class="sc-l">Far rung CM120</div><div class="sc-v">20.43</div><div class="sc-s">-0.282 1d &middot; 57th regime</div></div><div class="sc"><div class="sc-l">Tail</div><div class="sc-vt">dormant</div><div class="sc-s">front spread -7.3%</div></div><div class="sc"><div class="sc-l">Next add</div><div class="sc-v">2026-08-20</div><div class="sc-s">VX_Z6 &middot; 11 sessions</div></div></div><div class="panel"><div class="pq">Curve &middot; tradable VX contracts</div><div class="pt">Typical contango (60th), steepening — carry normal. Ladder maintain; tail dormant.</div><svg viewBox="0 0 1120 300" width="100%" role="img" aria-label="VX futures curve at true days to expiry, today and prior session"><line x1="62.0" y1="266.0" x2="1102.0" y2="266.0" stroke="#d5cfc2" stroke-width="1px"/><text x="54.0" y="269.5" font-family="'IBM Plex Mono',monospace" font-size="9" font-weight="400" fill="#5a6472" text-anchor="end">17.0</text><line x1="62.0" y1="210.9" x2="1102.0" y2="210.9" stroke="#d5cfc2" stroke-width="1px"/><text x="54.0" y="214.4" font-family="'IBM Plex Mono',monospace" font-size="9" font-weight="400" fill="#5a6472" text-anchor="end">18.0</text><line x1="62.0" y1="155.8" x2="1102.0" y2="155.8" stroke="#d5cfc2" stroke-width="1px"/><text x="54.0" y="159.3" font-family="'IBM Plex Mono',monospace" font-size="9" font-weight="400" fill="#5a6472" text-anchor="end">19.0</text><line x1="62.0" y1="100.7" x2="1102.0" y2="100.7" stroke="#d5cfc2" stroke-width="1px"/><text x="54.0" y="104.2" font-family="'IBM Plex Mono',monospace" font-size="9" font-weight="400" fill="#5a6472" text-anchor="end">20.0</text><line x1="62.0" y1="45.6" x2="1102.0" y2="45.6" stroke="#d5cfc2" stroke-width="1px"/><text x="54.0" y="49.1" font-family="'IBM Plex Mono',monospace" font-size="9" font-weight="400" fill="#5a6472" text-anchor="end">21.0</text><line x1="62.0" y1="266.0" x2="1102.0" y2="266.0" stroke="#b3ab99" stroke-width="1"/><text x="62.0" y="281.0" font-family="'IBM Plex Mono',monospace" font-size="9" font-weight="400" fill="#5a6472" text-anchor="middle">0</text><text x="257.0" y="281.0" font-family="'IBM Plex Mono',monospace" font-size="9" font-weight="400" fill="#5a6472" text-anchor="middle">30</text><text x="452.0" y="281.0" font-family="'IBM Plex Mono',monospace" font-size="9" font-weight="400" fill="#5a6472" text-anchor="middle">60</text><text x="647.0" y="281.0" font-family="'IBM Plex Mono',monospace" font-size="9" font-weight="400" fill="#5a6472" text-anchor="middle">90</text><text x="842.0" y="281.0" font-family="'IBM Plex Mono',monospace" font-size="9" font-weight="400" fill="#5a6472" text-anchor="middle">120</text><text x="1037.0" y="281.0" font-family="'IBM Plex Mono',monospace" font-size="9" font-weight="400" fill="#5a6472" text-anchor="middle">150</text><text x="582.0" y="296.0" font-family="'IBM Plex Mono',monospace" font-size="9" font-weight="400" fill="#5a6472" text-anchor="middle">calendar days to expiry</text><line x1="881.0" y1="18.0" x2="881.0" y2="266.0" stroke="#9a6510" stroke-width="1" stroke-dasharray="4 4"/><text x="875.0" y="28.0" font-family="'IBM Plex Mono',monospace" font-size="9" font-weight="400" fill="#9a6510" text-anchor="end">126d add target</text><polyline points="159.5,208.3 341.5,141.8 569.0,86.6 751.0,63.5 933.0,59.3" fill="none" stroke="#8a91a0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" stroke-dasharray="5 4"/><polyline points="153.0,242.3 335.0,171.9 562.5,106.6 744.5,81.3 926.5,73.1" fill="none" stroke="#1c222c" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/><circle cx="153.0" cy="242.3" r="3.5" fill="#1c222c"/><circle cx="335.0" cy="171.9" r="3.5" fill="#1c222c"/><circle cx="562.5" cy="106.6" r="3.5" fill="#1c222c"/><circle cx="744.5" cy="81.3" r="3.5" fill="#1c222c"/><circle cx="926.5" cy="73.1" r="3.5" fill="#1c222c"/><rect x="252.5" y="197.5" width="9" height="9" transform="rotate(45 257.0 202.0)" fill="none" stroke="#5a6472" stroke-width="1.2"/><rect x="447.5" y="133.8" width="9" height="9" transform="rotate(45 452.0 138.3)" fill="none" stroke="#5a6472" stroke-width="1.2"/><rect x="642.5" y="90.4" width="9" height="9" transform="rotate(45 647.0 94.9)" fill="none" stroke="#5a6472" stroke-width="1.2"/><rect x="837.5" y="72.4" width="9" height="9" transform="rotate(45 842.0 76.9)" fill="none" stroke="#5a6472" stroke-width="1.2"/><text x="153.0" y="258.3" font-family="'IBM Plex Mono',monospace" font-size="9" font-weight="400" fill="#6b7482" text-anchor="middle">VX1</text><text x="335.0" y="187.9" font-family="'IBM Plex Mono',monospace" font-size="9" font-weight="400" fill="#6b7482" text-anchor="middle">VX2</text><text x="562.5" y="122.6" font-family="'IBM Plex Mono',monospace" font-size="9" font-weight="400" fill="#6b7482" text-anchor="middle">VX3</text><text x="744.5" y="97.3" font-family="'IBM Plex Mono',monospace" font-size="9" font-weight="400" fill="#6b7482" text-anchor="middle">VX4</text><text x="926.5" y="89.1" font-family="'IBM Plex Mono',monospace" font-size="9" font-weight="400" fill="#6b7482" text-anchor="middle">VX5</text></svg><div class="say">VX is what you trade; CM is the fixed-maturity grid the percentiles ride on. Clipped at 160 days, past the far rung.</div></div><div class="row2"><div class="panel"><div class="pq">Carry &middot; cost to hold</div><div class="pt">typical contango (60th), steepening — carry normal</div><div class="blab">Slope metrics</div><div class="mr"><span class="mr-l"></span><span class="mr-hd">value</span><span class="mr-hd">&Delta;1d</span><span class="mr-hd" style="text-align:left">regime percentile</span><span class="mr-hd">reg &middot; all &middot; mod</span></div><div class="mr"><span class="mr-l">full_slope</span><span class="mr-v">-0.154</span><span class="mr-d">-0.021</span><span class="mr-t"><span class="mr-m" style="left:40.4%"></span></span><span class="mr-p">40 &middot; 38 &middot; 30</span></div><div class="mr"><span class="mr-l">ladder_spread</span><span class="mr-v">-0.029</span><span class="mr-d">-0.004</span><span class="mr-t"><span class="mr-m" style="left:51.1%"></span></span><span class="mr-p">51 &middot; 44 &middot; 34</span></div><div class="mr"><span class="mr-l">front_slope</span><span class="mr-v">-0.064</span><span class="mr-d">-0.008</span><span class="mr-t"><span class="mr-m" style="left:38.3%"></span></span><span class="mr-p">38 &middot; 35 &middot; 32</span></div><div class="blab">Steepness &middot; action bar at 75</div><div class="mr"><span class="mr-l">steepness</span><span class="mr-v">60th</span><span class="mr-d"></span><span class="mr-t"><span class="mr-z" style="left:75.0%;right:0"></span><span class="mr-g" style="left:50.4%"></span><span class="mr-m" style="left:59.6%"></span></span><span class="mr-p">normal carry</span></div><div class="axl"><span>0 shallow</span><span>typical</span><span>steep 100</span></div><div class="say">Curve in contango, typical steepness (60th) and steepening; roll bleed normal for a Normal tape.</div><div class="dd"><details><summary>Why steepness inverts the slope percentile</summary><div class="ddb">steepness 60th = 100 - full_slope 40th; a higher slope percentile is a flatter, cheaper curve. Shallow below 25, steep at 75 and above. Hollow markers are the prior session.</div></details></div></div><div class="panel"><div class="pq">Tail &middot; re-thicken watch</div><div class="pt">dormant, deepening contango</div><div class="blab">Front spread (VX1&minus;VX2)/VX1 &middot; &plusmn;10% scale</div><div class="mr"><span class="mr-l">front spread</span><span class="mr-v">-7.3%</span><span class="mr-d">-6.7%</span><span class="mr-t"><span class="mr-m" style="left:50%;background:#6b7482;opacity:.45"></span><span class="mr-g" style="left:16.6%"></span><span class="mr-h" style="left:4.1%"></span><span class="mr-m" style="left:13.3%"></span></span><span class="mr-p">sets state</span></div><div class="axl"><span>-10%% contango</span><span>flat</span><span>+10%% backwardation</span></div><div class="blab">Supporting</div><div class="mr"><span class="mr-l">convexity_front</span><span class="mr-v">0.184</span><span class="mr-d">+0.009</span><span class="mr-t"><span class="mr-m" style="left:58.4%"></span></span><span class="mr-p">58 &middot; 61 &middot; 51</span></div><div class="mr"><span class="mr-l">J2_norm</span><span class="mr-v">-0.128</span><span class="mr-d">-0.011</span><span class="mr-t"><span class="mr-m" style="left:21.9%"></span></span><span class="mr-p">22 &middot; 21 &middot; 20</span></div><div class="say">Front spread deeper into contango; spot at a discount to front. Nothing turning — no re-thicken pressure.</div><div class="dd"><details><summary>What sets the state</summary><div class="ddb">The front spread alone sets tail state. J2 and the spot leg are context: spot lead -9.2%, context only; it does not set state.</div></details></div></div></div><div class="panel"><div class="pq">Ladder &middot; far-rung add, targets 126d</div><div class="pt">MAINTAIN &mdash; add far rung as scheduled</div><div class="mr"><span class="mr-l">CM120 richness</span><span class="mr-v">20.43</span><span class="mr-d">-0.282</span><span class="mr-t"><span class="mr-z" style="left:75.0%;right:0"></span><span class="mr-g" style="left:60.3%"></span><span class="mr-m" style="left:56.9%"></span></span><span class="mr-p">57 &middot; 52 &middot; 30</span></div><div class="axl"><span>0</span><span>regime percentile</span><span>100</span></div><div class="blab">Rungs on a live DTE axis</div><svg viewBox="0 0 1120 118" width="100%" role="img" aria-label="Ladder rungs on a live days-to-expiry axis"><line x1="40.0" y1="62.0" x2="1080.0" y2="62.0" stroke="#b3ab99" stroke-width="1"/><line x1="196.0" y1="22" x2="196.0" y2="76" stroke="#b32438" stroke-width="1" stroke-dasharray="4 4"/><text x="196.0" y="16.0" font-family="'IBM Plex Mono',monospace" font-size="9" font-weight="400" fill="#b32438" text-anchor="middle">21d roll gate</text><line x1="976.0" y1="22" x2="976.0" y2="76" stroke="#9a6510" stroke-width="1" stroke-dasharray="4 4"/><text x="976.0" y="16.0" font-family="'IBM Plex Mono',monospace" font-size="9" font-weight="400" fill="#9a6510" text-anchor="middle">126d target</text><rect x="121.0" y="52" width="46" height="20" rx="3" fill="#f4f2ec" stroke="#b3ab99" stroke-width="1px"/><text x="144.0" y="66.0" font-family="'IBM Plex Mono',monospace" font-size="11" font-weight="400" fill="#1c222c" text-anchor="middle">14d</text><text x="144.0" y="88.0" font-family="'IBM Plex Mono',monospace" font-size="9" font-weight="400" fill="#6b7482" text-anchor="middle">front · VX_Q6</text><rect x="329.0" y="52" width="46" height="20" rx="3" fill="#f4f2ec" stroke="#b3ab99" stroke-width="1px"/><text x="352.0" y="66.0" font-family="'IBM Plex Mono',monospace" font-size="11" font-weight="400" fill="#1c222c" text-anchor="middle">42d</text><text x="352.0" y="88.0" font-family="'IBM Plex Mono',monospace" font-size="9" font-weight="400" fill="#6b7482" text-anchor="middle">mid · VX_U6</text><rect x="589.0" y="52" width="46" height="20" rx="3" fill="#f4f2ec" stroke="#b3ab99" stroke-width="1px"/><text x="612.0" y="66.0" font-family="'IBM Plex Mono',monospace" font-size="11" font-weight="400" fill="#1c222c" text-anchor="middle">77d</text><text x="612.0" y="88.0" font-family="'IBM Plex Mono',monospace" font-size="9" font-weight="400" fill="#6b7482" text-anchor="middle">mid · VX_V6</text><rect x="797.0" y="52" width="46" height="20" rx="3" fill="#f4f2ec" stroke="#b3ab99" stroke-width="1px"/><text x="820.0" y="66.0" font-family="'IBM Plex Mono',monospace" font-size="11" font-weight="400" fill="#1c222c" text-anchor="middle">105d</text><text x="820.0" y="88.0" font-family="'IBM Plex Mono',monospace" font-size="9" font-weight="400" fill="#6b7482" text-anchor="middle">far · VX_X6</text><text x="40.0" y="40.0" font-family="'IBM Plex Mono',monospace" font-size="9" font-weight="400" fill="#5a6472" text-anchor="start">← rungs age (lose DTE)</text><text x="1080.0" y="40.0" font-family="'IBM Plex Mono',monospace" font-size="9" font-weight="400" fill="#5a6472" text-anchor="end">calendar days</text></svg><div class="say">Buy point mid vs regime, cheap vs modern. No conservation question outside Calm.</div><div class="blab">Execution</div><div class="exe"><span class="exe-k">when</span><span class="exe-v">Next add 2026-08-20, in 11 sessions, the day after VX_Q6 expires 2026-08-19.</span><span class="exe-k">buy</span><span class="exe-v mono">Would buy VX_Z6 at 118 days to expiry as of the execution session, 8 days short of 126.</span><span class="exe-k">settle</span><span class="exe-v">VX_Z6 raw settle 20.50 as of the 2026-08-05 report date, not the fill price.</span><span class="exe-k">next</span><span class="exe-v">Runner-up VX_F7 at 153 days, 27 days long of 126.</span></div><div class="dd"><details><summary>The full conserve gate</summary><div class="ddb">Conserve needs Calm plus far-rung richness at or above 75, steepness at or above 75, and VVIX quiet from Section 4. Section 2 issues no sell signal. Rung pills are the curve at true calendar DTE.</div></details></div></div><div class="panel"><div class="pq">Constant-maturity grid</div><table class="tbl"><thead><tr><th>session</th><th>CM30</th><th>CM60</th><th>CM90</th><th>CM120</th><th>CM150</th><th class="sep">CM30&minus;CM60</th></tr></thead><tbody><tr class="anchor"><td>Wed 05 Aug &middot; today</td><td>18.16</td><td>19.32</td><td>20.11</td><td>20.43</td><td>20.96</td><td class="sep">-1.16</td></tr><tr class=""><td>Tue 04 Aug</td><td>18.69</td><td>19.74</td><td>20.43</td><td>20.71</td><td>21.19</td><td class="sep">-1.05</td></tr></tbody></table></div><div class="foot">Section 2 of 4 &middot; 2026-08-05 &middot; theme light &middot; flags: none<br>Numbers computed by vix_futures_render.py; this page renders that payload and recomputes nothing.</div></div></section><div class="asm-missing" id="spx">Part 3 · SPX / VIX — part3_read_2026_08_05.html was not found for 2026-08-05.</div>
+<div class="asm-foot">Assembled by assemble_daily.py from: Claude VIX Futures/Daily Rendered Reports/section2_internal_2026-08-05.html.<br>
+Each section is the source page's body copied unchanged; nothing is recomputed here.</div>
+</body></html>
